@@ -13,6 +13,7 @@
 #include "opencv2/core/utils/filesystem.hpp"
 #include "scale/super_scale.hpp"
 #include "zxing/result.hpp"
+#include <utility>
 namespace cv {
 namespace wechat_qrcode {
 class WeChatQRCode::Impl {
@@ -99,6 +100,10 @@ vector<string> WeChatQRCode::detectAndDecode(InputArray img, OutputArrayOfArrays
     auto candidate_points = p->detect(input_img);
     auto res_points = vector<Mat>();
     auto ret = p->decode(input_img, candidate_points, res_points);
+    //patch -- xuyunyu
+    if (ret.empty() && res_points.empty() && !candidate_points.empty()) {
+        res_points = std::move(candidate_points);
+    }
     // opencv type convert
     vector<Mat> tmp_points;
     if (points.needed()) {
