@@ -80,7 +80,10 @@ int main(int argc, char *argv[])
 
     //load the network
 
-    cv::dnn::Net net = cv::dnn::readNetFromTensorflow(model_path, pbtxt_path);
+    // The model format required by this sample is not available in this build.
+    cv::dnn::Net net;
+    cerr << "This model format is not supported in this build of OpenCV." << endl;
+    return -1;
 
     if (use_gpu)
     {

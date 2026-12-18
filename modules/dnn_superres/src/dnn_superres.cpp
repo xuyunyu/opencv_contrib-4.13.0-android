@@ -63,8 +63,8 @@ void DnnSuperResImpl::readModel(const String& path)
 {
     if ( path.size() )
     {
-        this->net = dnn::readNetFromTensorflow(path);
-        CV_LOG_INFO(NULL, "Successfully loaded model: " << path);
+        CV_Error(Error::StsNotImplemented,
+                 String("This model format is not supported in this build of OpenCV: ") + path);
     }
     else
     {
@@ -76,8 +76,8 @@ void DnnSuperResImpl::readModel(const String& weights, const String& definition)
 {
     if ( weights.size() && definition.size() )
     {
-        this->net = dnn::readNetFromTensorflow(weights, definition);
-        CV_LOG_INFO(NULL, "Successfully loaded model: " << weights << " " << definition);
+        CV_Error(Error::StsNotImplemented,
+                 String("This model format is not supported in this build of OpenCV: ") + weights + " " + definition);
     }
     else
     {

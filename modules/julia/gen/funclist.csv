@@ -295,7 +295,6 @@ cv.dnn.Net.enableFusion
 cv.dnn.Net.getPerfProfile
 cv.dnn.readNetFromDarknet
 cv.dnn.readNetFromCaffe
-cv.dnn.readNetFromTensorflow
 cv.dnn.readNetFromTorch
 cv.dnn.readNet
 cv.dnn.readTorchBlob
@@ -306,7 +305,6 @@ cv.dnn.blobFromImage
 cv.dnn.blobFromImages
 cv.dnn.imagesFromBlob
 cv.dnn.shrinkCaffeModel
-cv.dnn.writeTextGraph
 cv.dnn.NMSBoxes
 cv.dnn.Model.Model
 cv.dnn.Model.setInputSize
